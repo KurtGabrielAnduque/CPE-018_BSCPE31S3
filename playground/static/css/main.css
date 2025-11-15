@@ -1,0 +1,115 @@
+body {
+  background-image: url('../images/MAIN_BG.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  margin: 0;
+  font-family: Verdana, sans-serif;
+}
+
+/* ===== NAVIGATION BAR ===== */
+nav {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Brand Section ---- */
+.brand-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-container img {
+  width: 90px;
+  height: 70px;
+}
+
+.FSL-name {
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* ---- Navigation Links ---- */
+.nav-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.links {
+  color: black;
+  font-size: 22px;
+  text-decoration: none;
+  padding: 15px 35px;
+  border-radius: 35px;
+  background-color: bisque;
+  border: 2px solid black;
+  box-shadow: 5px 5px 0px black;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.links:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0px black;
+  background-color: #ffdcb5;
+}
+
+/* ---- Start Detect Button ---- */
+.Start_detect {
+  display: inline-block;
+  text-decoration: none;
+  color: black;
+  font-size: 28px;
+  font-weight: bold;
+  text-align: center;
+  background-color: bisque;
+  border: 2px solid black;
+  box-shadow: 5px 5px 0px black;
+  border-radius: 40px;
+  padding: 25px 40px;
+  position: absolute;
+  top: 520px;
+  right: 395px;
+  transition: all 0.2s ease;
+  width: 200px;
+}
+
+.Start_detect:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0px black;
+  background-color: #ffdcb5;
+}
+
+/* ---- Responsive Design ---- */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .links {
+    text-align: center;
+    width: 100%;
+  }
+
+  .Start_detect {
+    position: static;
+    margin: 50px auto;
+    display: block;
+  }
+}

@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesturize</title>
+    <link rel="stylesheet" href="{% static 'css/detection.css' %}?v=3">
+  </head>
+
+  <body>
+    <nav>
+      <div class="brand-container">
+        <img src="{% static 'images/LOGO_FSL.png' %}" width="100" height="80" alt="FSL Logo">
+        <h2 class="FSL-name">FSL INTERPRETER</h2>
+      </div>
+      <div class="nav-links">
+        <a class="links" href="{% url 'say_hello' %}"><b>HOME</b></a>
+        <a class="links" href="{% url 'about' %}"><b>ABOUT US</b></a>
+      </div>
+    </nav>
+
+    <div class="main-container">
+      <!-- Webcam area -->
+      <div class="video-container">
+        <video id="webcam" width="740" height="580" autoplay></video>
+        <canvas id="canvas" width="740" height="580" style="display: none;"></canvas>
+      </div>
+
+      <!-- Prediction + Image -->
+      <div class="prediction-container">
+        <h1 id="prediction_text">...</h1>
+      </div>
+    </div>
+
+    <script>
+      // Webcam setup
+      const video = document.getElementById('webcam');
+      const canvas = document.getElementById('canvas');
+      const context = canvas.getContext('2d');
+      const predictionText = document.getElementById('prediction_text');
+
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => video.srcObject = stream)
+        .catch(err => {
+          console.error("Error accessing webcam:", err);
+          predictionText.innerHTML = "Error: Please enable your webcam.";
+        });
+
+      // Frame capture loop
+      setInterval(() => {
+        context.drawImage(video, 0, 0, 640, 480);
+        const imageData = canvas.toDataURL('image/jpeg');
+
+        fetch("{% url 'process_frame' %}", {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'X-CSRFToken': '{{ csrf_token }}'
+          },
+          body: 'image=' + encodeURIComponent(imageData)
+        })
+        .then(response => response.json())
+        .then(data => {
+          predictionText.innerHTML = data.prediction;
+        })
+        .catch(error => console.error('Error:', error));
+      }, 200);
+    </script>
+  </body>
+</html>

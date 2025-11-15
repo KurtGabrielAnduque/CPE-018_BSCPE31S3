@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <link rel = 'stylesheet', href ="{% static 'css/about_us.css' %}?v=2">
+        <title>Gesturize</title>
+    </head>
+     <body>
+        <nav>
+            <div class = "brand-container">
+                <!-- Added alt text for accessibility -->
+                <img src="{% static 'images/LOGO_FSL.png' %}" width="100" height="80" alt="FSL Interpreter Logo">
+                <h2 class="FSL-name">FSL INTERPRETER</h2>
+            </div>
+            <div class = "nav-links">
+                <a class = "links" href = "{% url 'say_hello' %}"><b> HOME </b></a>
+                <a class = "links" href = "{% url 'about' %}"><b> ABOUT US </b></a>
+            </div>
+        </nav>
+
+        <div class="header">
+            <h2>Developers</h2>
+        </div>
+
+        <div class="row">
+            <!-- I've added some placeholder content for your cards -->
+            <div class="column">
+                <h3>Kurt Gabriel Anduque</h3>
+                <p>Computer Engineering</p>
+                <p>BSCPE31S3</p>
+            </div>
+            <div class="column">
+                <h3>North Nygel Potestades</h3>
+                <p>Computer Engineering</p>
+                <p>BSCPE31S3</p>
+            </div>
+            <div class="column">
+                <h3>Ken Leonard Pascual</h3>
+                <p>Computer Engineering</p>
+                <p>BSCPE31S3</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Emtech Final Project 2025</p>
+        </div>
+    </body>
+</html>

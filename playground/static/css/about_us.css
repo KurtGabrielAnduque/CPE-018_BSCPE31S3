@@ -1,0 +1,113 @@
+
+body {
+  margin: 0;
+  font-family: Verdana, sans-serif;
+  background-color: #f4f4f4; 
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+nav {
+  background-color: rgba(0, 0, 0, 0.8);
+  padding: 10px 25px;
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+}
+
+
+.brand-container {
+  display: flex; 
+  align-items: center;
+  gap: 15px; 
+}
+
+.brand-container img {
+  width: 90px;
+  height: 70px;
+}
+
+.FSL-name {
+  color: white;
+  font-size: 30px;
+  margin: 0;
+}
+
+
+.nav-links {
+  display: flex;
+  gap: 15px; 
+}
+
+.links {
+  color: black;
+  font-size: 20px;
+  text-decoration: none;
+  padding: 20px 35px; 
+  border-radius: 35px;
+  background-color: bisque;
+  border: 2px solid black;
+  box-shadow: 5px 5px 0px black;
+  transition: all 0.2s ease;
+  font-weight: bold; 
+}
+
+.links:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0px black;
+  background-color: #ffdcb5;
+}
+
+
+.header {
+  background-color: #f1f1f1;
+  padding: 30px;
+  text-align: center;
+  font-size: 35px;
+}
+
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+
+.column {
+  flex: 1;
+  min-width: 280px;
+  padding: 20px;
+  margin: 15px;
+  background-color: #fff;
+  border: 2px solid #000;
+  border-radius: 15px;
+  box-shadow: 5px 5px 0px black;
+  text-align: center;
+}
+
+
+.footer {
+  background-color: #f1f1f1;
+  padding: 10px;
+  text-align: center;
+  margin-top: 30px;
+}
+
+
+@media (max-width: 600px) {
+
+  .row {
+    flex-direction: column;
+  }
+
+
+  nav {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
